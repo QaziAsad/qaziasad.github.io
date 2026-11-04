@@ -124,26 +124,23 @@
     event.preventDefault();
     var data = new FormData(form);
     var note = document.getElementById("formNote");
-    if (data.get("_honey")) return;
+    if (data.get("honeypot")) return;
 
     var subject = data.get("subject") || "Portfolio enquiry";
     var payload = {
+      honeypot: "",
       name: data.get("name") || "",
       email: data.get("email") || "",
       phone: data.get("phone") || "Not given",
-      subject: subject,
-      message: data.get("message") || "",
-      _subject: "Portfolio enquiry: " + subject,
-      _template: "table",
-      _captcha: "false",
-      _replyto: data.get("email") || ""
+      subject: "Portfolio enquiry: " + subject,
+      message: data.get("message") || ""
     };
 
     sendBtn.disabled = true;
     note.classList.remove("ok", "err");
-    note.textContent = "Sending…";
+    note.textContent = "Sending your message…";
 
-    fetch("https://formsubmit.co/ajax/qaziasad17@gmail.com", {
+    fetch("https://f.bootform.com/053ed41b-edd2-4e9d-98cc-42afcbd2996d", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -152,30 +149,21 @@
       body: JSON.stringify(payload)
     })
       .then(function (response) {
-        return response.json().then(function (body) {
+        return response.json().catch(function () { return {}; }).then(function (body) {
           return { ok: response.ok, body: body || {} };
         });
       })
       .then(function (result) {
-        var message = (result.body && result.body.message) || "";
-        if (/activat/i.test(message)) {
-          note.classList.remove("err");
-          note.classList.add("ok");
-          note.textContent = "Check qaziasad17@gmail.com and click the FormSubmit activation link once. After that, every message lands in that inbox.";
-          return;
-        }
-        if (!result.ok || String(result.body && result.body.success) === "false") {
-          throw new Error(message || "Could not send");
-        }
+        if (!result.ok || !result.body.ok) throw new Error("send");
         form.reset();
         note.classList.remove("err");
         note.classList.add("ok");
-        note.textContent = "Message sent. It will show up in the Gmail inbox.";
+        note.textContent = "Thank you. Your message has been sent. I'll get back to you soon.";
       })
       .catch(function () {
         note.classList.remove("ok");
         note.classList.add("err");
-        note.textContent = "Could not send just now. Email qaziasad17@gmail.com directly, or try again.";
+        note.textContent = "Sorry, your message could not be sent. Please try again.";
       })
       .then(function () {
         sendBtn.disabled = false;
