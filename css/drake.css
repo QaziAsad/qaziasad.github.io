@@ -667,8 +667,8 @@ h1, h2, h3, h4, p { margin: 0; }
   transition: border-color 0.35s ease, transform 0.35s ease;
 }
 .demo:hover { border-color: var(--green); transform: translateY(-4px); }
-.demo-shot { display: block; min-height: 280px; background: #fff; }
-.demo-shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.demo-shot { display: block; background: #fff; aspect-ratio: 948 / 565; }
+.demo-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .demo-meta {
   display: flex;
   flex-direction: column;
@@ -960,7 +960,7 @@ h1, h2, h3, h4, p { margin: 0; }
   .skill-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
   .project-wide { grid-column: auto; }
   .demo { grid-template-columns: 1fr; }
-  .demo-shot { height: 220px; min-height: 0; }
+  .demo-shot { height: auto; }
   .demo:hover { transform: none; }
   .work-list article { grid-template-columns: 36px minmax(0, 1fr); }
   .work-list .tags { grid-column: 2; justify-content: flex-start; }
